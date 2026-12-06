@@ -33,4 +33,4 @@ print(f"The three most common IDs are: {idAppears[0]['id']}, {idAppears[1]['id']
 
 multiplying = idAppears[0]['id'] * idAppears[1]['id'] * idAppears[2]['id']
 
-print(f"Multiply together the three IDs we get: {multiplying}")
+print(f"Multiplying together the three IDs we get: {multiplying}")
