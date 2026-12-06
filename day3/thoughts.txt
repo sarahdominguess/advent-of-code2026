@@ -1,0 +1,68 @@
+This puzzle was quite difficute for me, so I needed to write down my thoughts. I was going to delete this, but then I decided to keep my chain of thoughts here. You're gonna find it both in Portuguese and English.
+
+
+=========================================================
+
+
+     0 1 2 3 4 5 
+
+0    a b c d e f
+1    g h i j k l
+2    m n o p q r
+3    s t u v w x
+4    y z 0 1 2 3
+5    4 5 6 7 8 9
+
+exemplos de quadrados
+pontos:
+// exemple of squares:
+// vertices:
+
+(0,0)(0,1)(1,0)(1,1)
+(0,0)(0,5)(5,0)(5,5)
+(1,1)(1,4)(4,1)(4,4)
+(2,4)(2,5)(3,4)(3,5)
+(1,2)(1,4)(3,2)(3,4)
+
+
+
+=========================================================
+
+
+
+     0  1  2  3  4 j
+    i,j         i,j+n
+0    #  .  .  .  #
+1    .  .  .  .  .
+2    .  .  .  .  .
+3    .  .  .  .  .
+4    #  .  .  .  #
+i   i+m,j       i+m,j+n
+
+(i,j)(i,j+n)(i+m,j)(i+m,j+n)
+(0,0)(0,4)(4,0)(4,4)
+
+condinção de existencia do quadrado:
+um quadrado é formado sempre de quadro pontos que equidistam vertical e horizontalmente
+se existe um ponto (i,j) e um ponto (i,j+n), deve então existir um ponto (i+m,j) e um ponto (i+m,j+n)
+onde (j+n)-j deve ser igual a (i+m)-i. ou seja m=n
+
+// condition for the existence of a square:
+// a square is always formed by four points that are equidistant from one another both vertically and horizontally
+// if there is a point (i,j) and a point (i,j+n), then there must also be a point (i+m,j) and a point (i+m,j+n)
+// where (j+n)-j must be equal to (i+m)-i. that is, m=n.
+
+
+sendo assim, para descobrir se existe um quadrado:
+ao descobrir o ponto (i,j) , verificar se existe ponto (i,j+n)
+se sim, descobrir n, subtraindo j+n de j.
+assim, verificar se existe o ponto (i+n,j)
+se sim, verificar se existe o ponto (i+n, j+n)
+se existir todos esses quatro pontos, então existe um quadrado!
+
+// therefore, to determine whether a square exists:
+// upon identifying a point (i,j), check for the existence of a point (i,j+n)
+// if it exists, determine n, by subtracting j+n from j.
+// then, check for the existence of the point (i+n,j)
+// if that exists, check for the existence of the point (i+n, j+n)
+// if all four of these points exist, then a square exists!
